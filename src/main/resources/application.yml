@@ -1,0 +1,24 @@
+management:
+  endpoint:
+    shutdown:
+      access: unrestricted
+  security:
+    basic_user:
+      login: basic_user_login
+      password: basic_user_password
+    admin_user:
+      login: admin_user_login
+      password: admin_user_password
+    super_admin_user:
+      login: super_admin_user_login
+      password: super_admin_user_password
+    actuatorRoles:
+      beans: ADMIN_ROLE
+      shutdown: SUPER_ADMIN_ROLE
+      loggers: SUPER_ADMIN_ROLE
+    actuatorUnauthenticated: /actuator/health
+  endpoints:
+    web:
+      exposure:
+        include: health,info, env, beans, loggers, shutdown
+
